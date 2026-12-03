@@ -19,8 +19,8 @@ const { title, description } = defineProps<{
   >
     <template #content>
       <div class="p-4 min-w-0">
-        <h2 class="text-lg font-semibold leading-tight">{{ title }}</h2>
-        <p class="text-sm text-surface-400">{{ description }}</p>
+        <h2 class="text-heading font-bold">{{ title }}</h2>
+        <p class="text-caption text-fg-muted">{{ description }}</p>
       </div>
     </template>
   </Card>

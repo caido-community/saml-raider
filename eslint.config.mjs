@@ -1,4 +1,4 @@
-import { defaultConfig } from "@caido/eslint-config";
+import { defaultConfig, designPlugin, designRules } from "@caido/eslint-config";
 
 const forbidImports = (files, group, message) => ({
   files: [files],
@@ -10,6 +10,17 @@ const forbidImports = (files, group, message) => ({
 /** @type {import('eslint').Linter.Config } */
 export default [
   ...defaultConfig(),
+
+  {
+    files: ["packages/frontend/src/**/*.{ts,vue}"],
+    plugins: { design: designPlugin },
+    rules: designRules,
+  },
+
+  {
+    files: ["packages/frontend/src/**/*.spec.ts"],
+    rules: { "design/no-raw-color": "off" },
+  },
 
   {
     files: ["packages/backend/src/**"],

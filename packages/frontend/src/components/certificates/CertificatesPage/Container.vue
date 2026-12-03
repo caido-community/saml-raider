@@ -46,7 +46,7 @@ const form = useForm({ service, notifications });
               <Button
                 v-tooltip.bottom="'Refresh certificates'"
                 icon="fas fa-rotate"
-                severity="secondary"
+                severity="contrast"
                 text
                 size="small"
                 aria-label="Refresh certificates"
@@ -79,11 +79,11 @@ const form = useForm({ service, notifications });
             />
           </div>
 
-          <div class="p-3 border-t border-surface-700">
+          <div class="p-3 border-t border-line-subtle">
             <Button
               label="New self-signed"
               icon="fas fa-plus"
-              severity="secondary"
+              severity="contrast"
               outlined
               size="small"
               class="w-full"
@@ -103,7 +103,7 @@ const form = useForm({ service, notifications });
       <template #content>
         <div
           v-if="form.page.value.kind === 'Loading'"
-          class="h-full flex items-center justify-center gap-2 text-sm text-surface-400"
+          class="h-full flex items-center justify-center gap-2 text-caption text-fg-muted"
         >
           <i class="fas fa-circle-notch fa-spin" />
           <span>Loading certificates</span>
@@ -153,7 +153,7 @@ const form = useForm({ service, notifications });
             <Button
               label="New self-signed"
               icon="fas fa-plus"
-              severity="secondary"
+              severity="contrast"
               outlined
               size="small"
               @click="form.openCreateDialog"

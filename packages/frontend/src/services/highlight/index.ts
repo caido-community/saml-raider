@@ -9,6 +9,7 @@ export type HighlightService = {
 
 let current: HighlightSettings = {
   isEnabled: false,
+  // eslint-disable-next-line design/no-raw-color -- a Caido highlight colour name, not a colour value
   color: "blue",
 };
 

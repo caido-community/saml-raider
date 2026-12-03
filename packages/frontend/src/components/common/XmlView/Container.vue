@@ -16,5 +16,5 @@ useForm(
 </script>
 
 <template>
-  <div ref="container" class="w-full min-w-0 text-xs" />
+  <div ref="container" class="w-full min-w-0 text-caption" />
 </template>

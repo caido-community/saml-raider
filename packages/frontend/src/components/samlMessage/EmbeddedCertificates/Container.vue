@@ -18,15 +18,15 @@ const form = useForm(() => certificates, service);
 </script>
 
 <template>
-  <section class="border border-surface-700 rounded overflow-hidden">
+  <section class="border border-line-subtle rounded overflow-hidden">
     <header
-      class="px-2 py-1 text-xs font-bold uppercase tracking-wide text-surface-300 bg-surface-800/60"
+      class="px-2 py-1 text-caption font-bold uppercase text-fg-default bg-surface-subtle"
     >
       Embedded Certificates
     </header>
 
     <div class="px-2 py-1.5 flex items-center gap-3">
-      <p class="text-xs text-surface-400 flex-1">
+      <p class="text-caption text-fg-muted flex-1">
         {{ certificates.length }} certificate{{
           certificates.length === 1 ? "" : "s"
         }}
@@ -46,17 +46,17 @@ const form = useForm(() => certificates, service);
       v-model:visible="form.isOpen.value"
       modal
       header="Send certificates to the certificate manager"
-      :style="{ width: '640px', maxWidth: '92vw' }"
+      class="w-160 max-w-11/12"
     >
       <p
         v-if="form.state.value.kind === 'Loading'"
-        class="text-sm text-surface-400"
+        class="text-caption text-fg-muted"
       >
         Reading certificates…
       </p>
 
       <div v-else class="flex flex-col gap-2">
-        <p class="text-xs text-surface-400">
+        <p class="text-caption text-fg-muted">
           These certificates were taken from this message. Storing one records
           it for later use; it does not mark it as trusted and does not verify
           any signature.
@@ -66,28 +66,31 @@ const form = useForm(() => certificates, service);
           <li
             v-for="row in form.rows.value"
             :key="row.key"
-            class="border border-surface-700 rounded px-2 py-1.5"
+            class="border border-line-subtle rounded px-2 py-1.5"
           >
             <div class="flex items-center gap-2">
               <i
                 :class="
                   row.isAlreadyStored
-                    ? 'fas fa-check text-green-400'
-                    : 'fas fa-plus text-surface-400'
+                    ? 'fas fa-check text-fg-success'
+                    : 'fas fa-plus text-fg-muted'
                 "
-                class="text-xs"
+                class="text-caption"
               />
-              <span class="text-xs text-surface-300">
+              <span class="text-caption text-fg-default">
                 {{ row.isAlreadyStored ? "Already stored" : "New" }}
               </span>
             </div>
-            <p class="text-xs text-surface-400 break-all pl-5">
+            <p class="text-caption text-fg-muted break-all pl-5">
               SHA-256 {{ formatHex(row.fingerprintSha256) }}
             </p>
           </li>
         </ul>
 
-        <p v-if="form.message.value !== ''" class="text-xs text-surface-300">
+        <p
+          v-if="form.message.value !== ''"
+          class="text-caption text-fg-default"
+        >
           {{ form.message.value }}
         </p>
       </div>

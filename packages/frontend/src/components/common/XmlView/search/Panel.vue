@@ -16,7 +16,7 @@ const form = useForm(context.view, context.query, context.revision);
 </script>
 
 <template>
-  <div class="p-1 bg-surface-900 flex gap-1 items-center">
+  <div class="p-1 bg-surface-raised flex gap-1 items-center">
     <div class="flex-1 min-w-0">
       <InputGroup>
         <InputText
@@ -28,8 +28,8 @@ const form = useForm(context.view, context.query, context.revision);
           fluid
           @keydown="form.onKeyDown"
         />
-        <InputGroupAddon class="!p-0 w-24 border-l-0 !text-surface-300">
-          <span class="text-xs">
+        <InputGroupAddon class="!p-0 w-24 border-l-0 !text-fg-default">
+          <span class="text-caption">
             {{
               form.count.value === 0
                 ? "No matches"

@@ -23,8 +23,8 @@ onMounted(() => void form.load());
 <template>
   <div class="p-4 flex items-start justify-between gap-4">
     <div>
-      <h3 class="text-base font-semibold">Highlight SAML traffic</h3>
-      <p class="text-sm text-surface-400">
+      <h3 class="text-body font-bold">Highlight SAML traffic</h3>
+      <p class="text-caption text-fg-muted">
         Colours a request in the proxy history when it carries a SAML parameter.
         Detection is a name match only, so it says nothing about whether the
         message parses or its signature holds.
