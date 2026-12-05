@@ -28,16 +28,16 @@ const form = useForm((includePrivateKeys) =>
     v-model:visible="visible"
     modal
     header="Export certificate backup"
-    :style="{ width: '540px', maxWidth: '92vw' }"
+    class="w-135 max-w-11/12"
     @show="form.reset"
   >
-    <p class="text-sm text-surface-300">
+    <p class="text-caption text-fg-default">
       Choose whether the backup should remain useful for signing or contain
       public certificates only.
     </p>
 
     <label
-      class="mt-4 flex items-start gap-3 rounded border border-surface-700 p-3"
+      class="mt-4 flex items-start gap-3 rounded border border-line-subtle p-3"
     >
       <Checkbox
         v-model="form.includePrivateKeys.value"
@@ -45,10 +45,10 @@ const form = useForm((includePrivateKeys) =>
         input-id="includeKeys"
       />
       <span class="flex flex-col gap-0.5">
-        <span class="text-sm font-medium text-surface-200">
+        <span class="text-caption font-medium text-fg-default">
           Include private keys
         </span>
-        <span class="text-xs text-surface-400">
+        <span class="text-caption text-fg-muted">
           Required to restore certificates that can sign SAML messages. The
           exported file is not encrypted.
         </span>
@@ -57,7 +57,7 @@ const form = useForm((includePrivateKeys) =>
 
     <p
       v-if="error !== undefined"
-      class="mt-3 rounded border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-200"
+      class="mt-3 rounded border border-line-danger bg-surface-danger p-3 text-caption text-fg-danger"
     >
       {{ error }}
     </p>
@@ -66,7 +66,7 @@ const form = useForm((includePrivateKeys) =>
       <Button
         label="Cancel"
         size="small"
-        severity="secondary"
+        severity="contrast"
         outlined
         :disabled="isBusy"
         @click="visible = false"

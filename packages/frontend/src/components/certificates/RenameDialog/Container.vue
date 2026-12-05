@@ -28,11 +28,11 @@ const form = useForm({
     v-model:visible="visible"
     modal
     header="Rename certificate"
-    :style="{ width: '480px', maxWidth: '92vw' }"
+    class="w-120 max-w-11/12"
     @show="form.reset"
   >
     <label class="flex flex-col gap-1.5">
-      <span class="text-sm font-medium text-surface-200">
+      <span class="text-caption font-medium text-fg-default">
         Certificate name
       </span>
       <InputText
@@ -43,7 +43,7 @@ const form = useForm({
         @keyup.enter="form.submit"
       />
     </label>
-    <p v-if="form.error.value !== ''" class="mt-2 text-xs text-red-300">
+    <p v-if="form.error.value !== ''" class="mt-2 text-caption text-fg-danger">
       {{ form.error.value }}
     </p>
 
@@ -51,7 +51,7 @@ const form = useForm({
       <Button
         label="Cancel"
         size="small"
-        severity="secondary"
+        severity="contrast"
         outlined
         :disabled="isBusy"
         @click="form.close"

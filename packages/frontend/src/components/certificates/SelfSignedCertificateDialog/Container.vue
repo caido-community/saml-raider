@@ -28,21 +28,21 @@ const dialog = useDialog({ visible, form, create });
     :visible="visible"
     modal
     header="New self-signed certificate"
-    :style="{ width: '680px', maxWidth: '92vw' }"
+    class="w-170 max-w-11/12"
     :breakpoints="{ '640px': '95vw' }"
     @update:visible="dialog.updateVisible"
   >
     <div class="flex flex-col gap-5">
       <section class="flex flex-col gap-3">
         <div>
-          <h3 class="text-sm font-semibold text-surface-100">General</h3>
-          <p class="text-xs text-surface-400">
+          <h3 class="text-caption font-bold text-fg-strong">General</h3>
+          <p class="text-caption text-fg-muted">
             Choose the name shown in the certificate list.
           </p>
         </div>
 
         <label class="flex flex-col gap-1.5">
-          <span class="text-sm font-medium text-surface-200">
+          <span class="text-caption font-medium text-fg-default">
             Certificate name
           </span>
           <InputText
@@ -53,24 +53,24 @@ const dialog = useDialog({ visible, form, create });
           />
           <small
             v-if="form.fieldErrors.value.label !== undefined"
-            class="text-xs text-red-300"
+            class="text-caption text-fg-danger"
           >
             {{ form.fieldErrors.value.label }}
           </small>
         </label>
       </section>
 
-      <section class="flex flex-col gap-3 border-t border-surface-700 pt-4">
+      <section class="flex flex-col gap-3 border-t border-line-subtle pt-4">
         <div>
-          <h3 class="text-sm font-semibold text-surface-100">Subject</h3>
-          <p class="text-xs text-surface-400">
+          <h3 class="text-caption font-bold text-fg-strong">Subject</h3>
+          <p class="text-caption text-fg-muted">
             Describe the identity represented by this certificate.
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200">
+            <span class="text-caption font-medium text-fg-default">
               Common name (CN)
             </span>
             <InputText
@@ -80,14 +80,14 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.commonName !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.commonName }}
             </small>
           </label>
 
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200">
+            <span class="text-caption font-medium text-fg-default">
               Organization (O)
             </span>
             <InputText
@@ -97,14 +97,14 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.organization !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.organization }}
             </small>
           </label>
 
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200">
+            <span class="text-caption font-medium text-fg-default">
               Organizational unit (OU)
             </span>
             <InputText
@@ -114,14 +114,14 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.organizationalUnit !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.organizationalUnit }}
             </small>
           </label>
 
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200">
+            <span class="text-caption font-medium text-fg-default">
               Country (C)
             </span>
             <InputText
@@ -131,14 +131,16 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.country !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.country }}
             </small>
           </label>
 
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200">State (ST)</span>
+            <span class="text-caption font-medium text-fg-default"
+              >State (ST)</span
+            >
             <InputText
               v-model="form.fields.value.state"
               maxlength="128"
@@ -146,14 +148,14 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.state !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.state }}
             </small>
           </label>
 
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200">
+            <span class="text-caption font-medium text-fg-default">
               Locality (L)
             </span>
             <InputText
@@ -163,7 +165,7 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.locality !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.locality }}
             </small>
@@ -171,19 +173,21 @@ const dialog = useDialog({ visible, form, create });
         </div>
       </section>
 
-      <section class="flex flex-col gap-3 border-t border-surface-700 pt-4">
+      <section class="flex flex-col gap-3 border-t border-line-subtle pt-4">
         <div>
-          <h3 class="text-sm font-semibold text-surface-100">
+          <h3 class="text-caption font-bold text-fg-strong">
             Validity and signing
           </h3>
-          <p class="text-xs text-surface-400">
+          <p class="text-caption text-fg-muted">
             Set the validity period and certificate signature algorithm.
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200">Valid from</span>
+            <span class="text-caption font-medium text-fg-default"
+              >Valid from</span
+            >
             <DatePicker
               v-model="form.fields.value.notBefore"
               date-format="dd/mm/yy"
@@ -193,14 +197,14 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.notBefore !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.notBefore }}
             </small>
           </label>
 
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-surface-200"
+            <span class="text-caption font-medium text-fg-default"
               >Valid until</span
             >
             <DatePicker
@@ -213,14 +217,14 @@ const dialog = useDialog({ visible, form, create });
             />
             <small
               v-if="form.fieldErrors.value.notAfter !== undefined"
-              class="text-xs text-red-300"
+              class="text-caption text-fg-danger"
             >
               {{ form.fieldErrors.value.notAfter }}
             </small>
           </label>
 
           <label class="flex flex-col gap-1.5 col-span-2">
-            <span class="text-sm font-medium text-surface-200">
+            <span class="text-caption font-medium text-fg-default">
               Signature algorithm
             </span>
             <Select
@@ -230,25 +234,25 @@ const dialog = useDialog({ visible, form, create });
               option-value="value"
               class="w-full"
             />
-            <small class="text-xs text-surface-500">
+            <small class="text-caption text-fg-subtle">
               SHA-1 is available only for legacy interoperability.
             </small>
           </label>
         </div>
       </section>
 
-      <section class="flex flex-col gap-3 border-t border-surface-700 pt-4">
+      <section class="flex flex-col gap-3 border-t border-line-subtle pt-4">
         <div>
-          <h3 class="text-sm font-semibold text-surface-100">
+          <h3 class="text-caption font-bold text-fg-strong">
             Certificate role
           </h3>
-          <p class="text-xs text-surface-400">
+          <p class="text-caption text-fg-muted">
             Standard SAML signing certificates should remain leaf certificates.
           </p>
         </div>
 
         <label
-          class="flex items-start gap-3 rounded border border-surface-700 p-3"
+          class="flex items-start gap-3 rounded border border-line-subtle p-3"
         >
           <Checkbox
             v-model="form.fields.value.isCertificateAuthority"
@@ -256,10 +260,10 @@ const dialog = useDialog({ visible, form, create });
             input-id="isCertificateAuthority"
           />
           <span class="flex flex-col gap-0.5">
-            <span class="text-sm font-medium text-surface-200">
+            <span class="text-caption font-medium text-fg-default">
               Certificate authority
             </span>
-            <span class="text-xs text-surface-400">
+            <span class="text-caption text-fg-muted">
               Allow this certificate to issue other certificates.
             </span>
           </span>
@@ -271,7 +275,7 @@ const dialog = useDialog({ visible, form, create });
       <Button
         label="Cancel"
         size="small"
-        severity="secondary"
+        severity="contrast"
         outlined
         :disabled="dialog.isSubmitting.value"
         @click="dialog.close"

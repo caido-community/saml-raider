@@ -201,20 +201,20 @@ export const useForm = (options: {
       return {
         label: "Expired",
         icon: "fas fa-clock",
-        className: "border-red-500/40 bg-red-500/10 text-red-300",
+        className: "border-line-danger bg-surface-danger text-fg-danger",
       };
     }
     if (expiry.value.kind === "NotYetValid") {
       return {
         label: "Not yet valid",
         icon: "fas fa-clock",
-        className: "border-amber-500/40 bg-amber-500/10 text-amber-300",
+        className: "border-line-warn bg-surface-warn text-fg-warn",
       };
     }
     return {
       label: "Valid",
       icon: "fas fa-circle-check",
-      className: "border-green-500/40 bg-green-500/10 text-green-300",
+      className: "border-line-success bg-surface-success text-fg-success",
     };
   });
 
@@ -224,18 +224,18 @@ export const useForm = (options: {
     return [
       {
         label: certificate.source,
-        className: "border-surface-600 bg-surface-700/30 text-surface-300",
+        className: "border-line-default bg-surface-subtle text-fg-default",
       },
       certificate.hasPrivateKey
         ? {
             label: "Private key available",
             icon: "fas fa-key",
-            className: "border-green-500/40 bg-green-500/10 text-green-300",
+            className: "border-line-success bg-surface-success text-fg-success",
           }
         : {
             label: "No private key",
             icon: "fas fa-key",
-            className: "border-surface-600 bg-surface-700/30 text-surface-400",
+            className: "border-line-default bg-surface-subtle text-fg-muted",
           },
       validityBadge.value,
     ];

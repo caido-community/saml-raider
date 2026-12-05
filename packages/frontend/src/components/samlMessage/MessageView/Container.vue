@@ -95,7 +95,7 @@ const apply = (xml: string) => {
   />
 
   <div v-else class="h-full w-full min-w-0 flex flex-col min-h-0">
-    <div class="flex items-center gap-2 px-2 py-1 border-b border-surface-700">
+    <div class="flex items-center gap-2 px-2 py-1 border-b border-line-subtle">
       <SelectButton
         v-model="panel"
         :options="panels"
@@ -105,7 +105,7 @@ const apply = (xml: string) => {
         size="small"
       />
       <div class="flex-1" />
-      <span v-if="!isWritable" class="text-xs text-surface-400">
+      <span v-if="!isWritable" class="text-caption text-fg-muted">
         <i class="fas fa-lock mr-1" />read only
       </span>
       <SelectButton
@@ -139,12 +139,12 @@ const apply = (xml: string) => {
             @apply="apply"
           />
         </template>
-        <p v-else class="text-xs text-surface-400">
+        <p v-else class="text-caption text-fg-muted">
           The certificate service is not available, so signatures cannot be
           checked here.
         </p>
 
-        <p v-if="applied !== ''" class="text-xs text-surface-300">
+        <p v-if="applied !== ''" class="text-caption text-fg-default">
           {{ applied }}
         </p>
       </div>

@@ -11,10 +11,10 @@ const { label, note, reason } = defineProps<{
 <template>
   <div class="flex flex-col" :class="{ 'opacity-40': reason !== '' }">
     <span>{{ label }}</span>
-    <span v-if="reason !== ''" class="text-xs text-surface-400">
+    <span v-if="reason !== ''" class="text-caption text-fg-muted">
       {{ reason }}
     </span>
-    <span v-else-if="note !== ''" class="text-xs text-surface-500">
+    <span v-else-if="note !== ''" class="text-caption text-fg-subtle">
       {{ note }}
     </span>
   </div>

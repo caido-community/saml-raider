@@ -6,13 +6,13 @@ const { title, hint = "" } = defineProps<{ title: string; hint?: string }>();
 
 <template>
   <section
-    class="w-full min-w-0 border border-surface-700 rounded overflow-hidden"
+    class="w-full min-w-0 border border-line-subtle rounded overflow-hidden"
   >
-    <header class="px-3 py-1.5 flex items-baseline gap-2 bg-surface-800/60">
-      <span class="text-xs font-bold uppercase tracking-wide text-surface-300">
+    <header class="px-3 py-1.5 flex items-baseline gap-2 bg-surface-subtle">
+      <span class="text-caption font-bold uppercase text-fg-default">
         {{ title }}
       </span>
-      <span v-if="hint !== ''" class="text-xs text-surface-500">{{
+      <span v-if="hint !== ''" class="text-caption text-fg-subtle">{{
         hint
       }}</span>
     </header>

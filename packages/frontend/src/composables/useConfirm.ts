@@ -27,7 +27,7 @@ export const useConfirm = () => {
           plain: true,
           outlined: true,
           size: "small",
-          class: "!text-surface-200",
+          class: "!text-fg-default",
         },
       }),
   };

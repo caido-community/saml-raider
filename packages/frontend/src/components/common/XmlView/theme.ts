@@ -4,78 +4,75 @@ import { EditorView } from "@codemirror/view";
 import { classHighlighter, tags } from "@lezer/highlight";
 
 const highlightStyle = HighlightStyle.define([
-  { tag: tags.angleBracket, color: "#808080" },
-  { tag: tags.attributeValue, color: "#ce9178" },
-  { tag: tags.blockComment, color: "#608b4e" },
-  { tag: tags.className, color: "#569cd6" },
-  { tag: tags.keyword, color: "#ce9178" },
-  { tag: tags.labelName, color: "#569cd6" },
-  { tag: tags.literal, color: "#90c191" },
-  { tag: tags.name, color: "#90c191" },
-  { tag: tags.null, color: "#d2a8ff" },
-  { tag: tags.number, color: "#b5cea8" },
-  { tag: tags.propertyName, color: "#90c191" },
-  { tag: tags.tagName, color: "#569cd6" },
-  { tag: tags.variableName, color: "#ce9178" },
-  { tag: tags.documentMeta, color: "#a0a0a0" },
-  { tag: tags.separator, color: "#a0a0a0" },
+  { tag: tags.angleBracket, color: "var(--color-syntax-punctuation)" },
+  { tag: tags.attributeValue, color: "var(--color-syntax-string)" },
+  { tag: tags.blockComment, color: "var(--color-syntax-comment)" },
+  { tag: tags.className, color: "var(--color-syntax-name)" },
+  { tag: tags.keyword, color: "var(--color-syntax-string)" },
+  { tag: tags.labelName, color: "var(--color-syntax-name)" },
+  { tag: tags.literal, color: "var(--color-syntax-attribute)" },
+  { tag: tags.name, color: "var(--color-syntax-attribute)" },
+  { tag: tags.null, color: "var(--color-syntax-constant)" },
+  { tag: tags.number, color: "var(--color-syntax-number)" },
+  { tag: tags.propertyName, color: "var(--color-syntax-attribute)" },
+  { tag: tags.tagName, color: "var(--color-syntax-name)" },
+  { tag: tags.variableName, color: "var(--color-syntax-string)" },
+  { tag: tags.documentMeta, color: "var(--color-syntax-meta)" },
+  { tag: tags.separator, color: "var(--color-syntax-punctuation)" },
 ]);
 
-const editorTheme = EditorView.theme(
-  {
-    "&": {
-      height: "auto",
-      "font-size": "var(--c-editor-font-size)",
-      "-webkit-user-select": "initial",
-    },
-
-    "&.cm-focused": {
-      outline: "unset",
-    },
-
-    ".cm-content": {
-      flex: "1",
-      "min-width": "0",
-      "-webkit-user-select": "initial",
-      "user-select": "text",
-    },
-
-    ".cm-lineWrapping": {
-      "word-break": "break-all",
-    },
-
-    ".cm-scroller": {
-      overflow: "visible",
-      "font-family": "Menlo, Monaco, Consolas, monospace",
-      "font-size": "0.9em",
-    },
-
-    ".cm-gutters": {
-      "background-color": "rgba(0, 0, 0, 0)",
-      border: "none",
-    },
-
-    ".cm-lineNumbers .cm-gutterElement": {
-      color: "rgba(255, 255, 255, 0.5)",
-      "user-select": "none",
-      "-webkit-user-select": "none",
-    },
-
-    ".cm-scroller > .cm-selectionLayer > .cm-selectionBackground": {
-      background: "rgba(255, 255, 255, 0.15)",
-    },
-
-    "&.cm-focused > .cm-scroller > .cm-selectionLayer > .cm-selectionBackground":
-      {
-        background: "rgba(255, 255, 255, 0.3)",
-      },
-
-    ".cm-activeLine, .cm-activeLineGutter": {
-      "background-color": "rgba(0, 0, 0, 0)",
-    },
+const editorTheme = EditorView.theme({
+  "&": {
+    height: "auto",
+    "font-size": "var(--c-editor-font-size)",
+    "-webkit-user-select": "initial",
   },
-  { dark: true },
-);
+
+  "&.cm-focused": {
+    outline: "unset",
+  },
+
+  ".cm-content": {
+    flex: "1",
+    "min-width": "0",
+    "-webkit-user-select": "initial",
+    "user-select": "text",
+  },
+
+  ".cm-lineWrapping": {
+    "word-break": "break-all",
+  },
+
+  ".cm-scroller": {
+    overflow: "visible",
+    "font-family": "Menlo, Monaco, Consolas, monospace",
+    "font-size": "0.9em",
+  },
+
+  ".cm-gutters": {
+    "background-color": "transparent",
+    border: "none",
+  },
+
+  ".cm-lineNumbers .cm-gutterElement": {
+    color: "var(--color-fg-subtle)",
+    "user-select": "none",
+    "-webkit-user-select": "none",
+  },
+
+  ".cm-scroller > .cm-selectionLayer > .cm-selectionBackground": {
+    background: "var(--color-surface-selection)",
+  },
+
+  "&.cm-focused > .cm-scroller > .cm-selectionLayer > .cm-selectionBackground":
+    {
+      background: "var(--color-surface-selection-focus)",
+    },
+
+  ".cm-activeLine, .cm-activeLineGutter": {
+    "background-color": "transparent",
+  },
+});
 
 export const buildTheme = (): Extension[] => [
   editorTheme,

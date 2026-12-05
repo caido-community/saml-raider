@@ -21,7 +21,7 @@ const form = useForm(sdk);
     <MenuBar breakpoint="320px" class="h-12 gap-2 shrink-0">
       <template #start>
         <div class="flex items-center gap-2">
-          <div class="px-2 font-bold text-surface-100">SAML Raider</div>
+          <div class="px-2 font-bold text-fg-strong">SAML Raider</div>
           <Button
             v-for="item in form.pages"
             :key="item"

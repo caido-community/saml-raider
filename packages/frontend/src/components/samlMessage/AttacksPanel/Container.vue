@@ -71,7 +71,7 @@ onMounted(() => void form.loadCertificates());
 
 <template>
   <div class="w-full min-w-0 flex flex-col gap-4">
-    <p v-if="!isWritable" class="px-1 text-xs text-amber-300">
+    <p v-if="!isWritable" class="px-1 text-caption text-fg-warn">
       <i class="fas fa-lock mr-1" />Read only. Send this request to Replay to
       run attacks against it.
     </p>
@@ -251,14 +251,14 @@ onMounted(() => void form.loadCertificates());
 
     <p
       v-if="form.stage.value.kind === 'Working'"
-      class="px-1 text-xs text-surface-400"
+      class="px-1 text-caption text-fg-muted"
     >
       {{ form.stage.value.label }}…
     </p>
 
     <p
       v-else-if="form.stage.value.kind === 'Refused'"
-      class="rounded bg-red-500/10 px-2 py-1.5 text-xs text-red-300"
+      class="rounded bg-surface-danger px-2 py-1.5 text-caption text-fg-danger"
     >
       {{ form.stage.value.reason }}
     </p>
